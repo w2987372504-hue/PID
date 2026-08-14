@@ -1,0 +1,78 @@
+###############################################################################
+#
+# IAR C/C++ Compiler V3.11.1.207 for STM8                 13/Aug/2026  13:30:13
+# Copyright 2010-2019 IAR Systems AB.
+# PC-locked license - IAR Embedded Workbench for STMicroelectronics STM8
+#
+#    Source file  =  delay.c
+#    Command line =  
+#        -lC delay.lst "-Id:/IAR Project/PID/Project" "-Id:/IAR
+#        Project/PID/STM8L15x_StdPeriph_Driver/inc" -o. delay.c
+#    Locale       =  Chinese (Simplified)_CHN.936
+#    List file    =  delay.lst
+#    Object file  =  .\delay.o
+#
+###############################################################################
+
+D:\IAR Project\PID\APP\delay.c
+      1          #include "delay.h"
+
+    I2C_EVENT_SLAVE_RECEIVER_SECONDADDRESS_MATCHED    = (uint16_t)0x8200,  /*! DUALF and BUSY flags */
+                                                        ^
+"d:\IAR Project\PID\STM8L15x_StdPeriph_Driver\inc\stm8l15x_i2c.h",385  Warning[Pe068]: 
+          integer conversion resulted in a change of sign
+
+    I2C_EVENT_SLAVE_RECEIVER_SECONDADDRESS_MATCHED    = (uint16_t)0x8200,  /*! DUALF and BUSY flags */
+                                                        ^
+"d:\IAR Project\PID\STM8L15x_StdPeriph_Driver\inc\stm8l15x_i2c.h",385  Warning[Pe066]: 
+          enumeration value is out of "int" range
+
+    I2C_EVENT_SLAVE_TRANSMITTER_SECONDADDRESS_MATCHED = (uint16_t)0x8680,  /*! DUALF, TRA, BUSY and TXE flags */
+                                                        ^
+"d:\IAR Project\PID\STM8L15x_StdPeriph_Driver\inc\stm8l15x_i2c.h",386  Warning[Pe068]: 
+          integer conversion resulted in a change of sign
+
+    I2C_EVENT_SLAVE_TRANSMITTER_SECONDADDRESS_MATCHED = (uint16_t)0x8680,  /*! DUALF, TRA, BUSY and TXE flags */
+                                                        ^
+"d:\IAR Project\PID\STM8L15x_StdPeriph_Driver\inc\stm8l15x_i2c.h",386  Warning[Pe066]: 
+          enumeration value is out of "int" range
+      2          
+      3          
+
+   \                                 In section .far_func.text, align 1
+      4          void delay(unsigned int ms)
+      5          {
+   \                     delay:
+   \   000000 9093         LDW       Y, X
+      6            unsigned int x , y;
+      7            for(x = ms; x > 0; x--)           /*  通过一定周期循环进行延时*/
+   \   000002 20 06        JRA       L:??delay_0
+      8              for(y = 1000 ; y > 0 ; y--);
+   \                     ??delay_1:
+   \   000004 5A           DECW      X
+   \                     ??delay_2:
+   \   000005 5D           TNZW      X
+   \   000006 26 FC        JRNE      L:??delay_1
+   \   000008 905A         DECW      Y
+   \                     ??delay_0:
+   \   00000A 905D         TNZW      Y
+   \   00000C 27 05        JREQ      L:??delay_3
+   \   00000E AE 03E8      LDW       X, #0x3e8
+   \   000011 20 F2        JRA       L:??delay_2
+      9          }
+   \                     ??delay_3:
+   \   000013 87           RETF
+
+   Section sizes:
+
+   Bytes  Function/Label
+   -----  --------------
+      20  delay
+
+ 
+ 20 bytes in section .far_func.text
+ 
+ 20 bytes of CODE memory
+
+Errors: none
+Warnings: 4

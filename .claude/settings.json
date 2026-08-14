@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d/stm8 && grep -n -B2 -A6 \"PCKENR\" chip.txt | head -50; echo \"=====TIMER/IRQ=====\"; grep -n -i \"TIM1\" chip.txt | head -20)",
+      "Read(//d/stm8/**)"
+    ]
+  }
+}
